@@ -139,8 +139,8 @@ nav .active{color:#ffe600}
     <a class="box yesterday" href="#" id="yesterdayLink">
       <span class="icon">🏷️</span>
       <span>
-        <h3>Ofertas de ayer · 29 de diciembre</h3>
-        <p>3 ofertas con precio y descuento · el precio puede haber cambiado</p>
+        <h3 id="yesterdayTitle">Ofertas publicadas ayer · 29 de diciembre</h3>
+        <p id="yesterdaySub">El precio puede haber cambiado.</p>
       </span>
       <span class="arrow">›</span>
     </a>
@@ -211,10 +211,10 @@ const fallback=[
 {tienda:'MASCOTAS 🐾',descuento:'15% off',descripcion:'compra minima de $2,500, descuento tope de $ 500',codigo:'PETFOOD15',link:'https://meli.la/1cadVNC',activo:'si',vence:'2026-12-31'},
 {tienda:'JUGUETES JANSEK 🧸',descuento:'5% off',descripcion:'compra minima de $899, descuento tope de $ 100',codigo:'JUGUETESDICIEMBRE',link:'https://meli.la/2Qq3tU3',activo:'si',vence:'2026-12-31'},
 {tienda:'CROC BEAUTY 💇🏻',descuento:'10% off',descripcion:'compra minima de $4,999, descuento tope de $ 525',codigo:'CROCBEAUTY',link:'https://meli.la/1gh2jHk',activo:'si',vence:'2026-12-31'}];
-const yesterdayOffers=[
-{title:'Croquetas Hi Multi Pro 15 kg',image:'oferta-croquetas.jpg',price:'$684',before:'$744',note:'Precio con cupón · puede haber cambiado',link:'https://meli.la/2odQNrd'},
-{title:'Sérum Garnier 30 ml',image:'oferta-serum.jpg',price:'$122.02',before:'$250',note:'Precio de ayer · puede haber cambiado',link:'https://meli.la/1N2nz6q'},
-{title:'Limpiador Garnier 200 ml',image:'oferta-limpiador.jpg',price:'$143',before:'$220',note:'Precio de ayer · puede haber cambiado',link:'https://meli.la/2A579uj'}];
+const fallbackOffers=[
+{title:'Croquetas Hi Multi Pro 15 kg',date:'2026-12-29',image:'oferta-croquetas.jpg',price:'$684',before:'$744',note:'Precio con cupón',link:'https://meli.la/2odQNrd'},
+{title:'Sérum Garnier 30 ml',date:'2026-12-29',image:'oferta-serum.jpg',price:'$122.02',before:'$250',note:'',link:'https://meli.la/1N2nz6q'},
+{title:'Limpiador Garnier 200 ml',date:'2026-12-29',image:'oferta-limpiador.jpg',price:'$143',before:'$220',note:'',link:'https://meli.la/2A579uj'}];
 const categoryLabels={MCONECTDIC:'Productos seleccionados',TOYSMELI:'Juguetes y bebés',ENERAUTO:'Autos',PETFOOD15:'Mascotas',JUGUETESDICIEMBRE:'Juguetes Jansek',CROCBEAUTY:'Belleza'};
 let lastLoad=null;
 const dailyEl=document.getElementById('daily'),flashEl=document.getElementById('flash'),catsEl=document.getElementById('cats');
@@ -235,7 +235,7 @@ function show(v){
 navCoupons.onclick=()=>show('coupons');
 navOffers.onclick=()=>show('offers');
 yesterdayLink.onclick=e=>{e.preventDefault();show('offers')};
-refreshBtn.onclick=()=>load();
+refreshBtn.onclick=()=>{load();loadOffers()};
 shareBtn.onclick=async()=>{
   const data={title:'El Tío Cupones en vivo',text:'Cupones de Mercado Libre de hoy en El Tío Cupones',url:location.href};
   try{
@@ -301,17 +301,66 @@ function bind(){
     el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
   });
 }
-function renderOffers(){
-  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
-  const showYesterday=yesterday.getFullYear()===2026&&yesterday.getMonth()===11&&yesterday.getDate()===29;
-  yesterdaySection.hidden=!showYesterday;
-  if(showYesterday){
-    offersSub.textContent='Ofertas de ayer · 29 de diciembre. El precio puede haber cambiado.';
-    offers.innerHTML=yesterdayOffers.map(o=>`<a class="offer-card" href="${esc(o.link)}"><img src="${esc(o.image)}" alt="${esc(o.title)}" loading="lazy"><div class="offer-body"><span class="offer-label">Ofertas de ayer · 29 de diciembre</span><h3>${esc(o.title)}</h3><div><span class="price">${esc(o.price)}</span><span class="before">${esc(o.before)}</span></div><div class="note">El precio puede haber cambiado.</div><span class="offer-btn">Ver oferta en Mercado Libre</span></div></a>`).join('');
-  }else{
+function parseDate(v){
+  if(!v) return null;
+  v=String(v).trim();
+  let m=v.match(/Date\((\d+),(\d+),(\d+)\)/); if(m) return new Date(+m[1],+m[2],+m[3]);
+  m=v.match(/(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+  m=v.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/); if(m) return new Date(+m[3],+m[2]-1,+m[1]);
+  const d=new Date(v); return isNaN(d)?null:d;
+}
+function dateLabel(d,plural){
+  if(!d) return plural?'Ofertas publicadas':'Oferta publicada';
+  const today=new Date();today.setHours(0,0,0,0);
+  const day=new Date(d);day.setHours(0,0,0,0);
+  const diff=Math.round((today-day)/86400000);
+  const fecha=day.toLocaleDateString('es-MX',{day:'numeric',month:'long'});
+  if(diff===0) return (plural?'Ofertas publicadas hoy':'Oferta publicada hoy')+' · '+fecha;
+  if(diff===1) return (plural?'Ofertas publicadas ayer':'Oferta publicada ayer')+' · '+fecha;
+  return (plural?'Ofertas publicadas el ':'Oferta publicada el ')+fecha;
+}
+function imageUrl(v){
+  v=String(v||'').trim(); if(!v) return '';
+  const drive=v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([\w-]+)/)||v.match(/[?&]id=([\w-]{20,})/);
+  if(drive) return 'https://drive.google.com/thumbnail?id='+drive[1]+'&sz=w600';
+  if(/^https?:\/\//i.test(v)) return v;
+  return v.replace(/^\.\//,'');
+}
+function money(v){v=String(v||'').trim();if(!v)return '';return /^\$/.test(v)?v:'$'+v.replace(/^\$\s*/,'')}
+function renderOffers(list){
+  list=(list||[]).filter(o=>o&&o.title&&o.link);
+  const yt=document.getElementById('yesterdayTitle'),ys=document.getElementById('yesterdaySub');
+  if(!list.length){
+    yesterdaySection.hidden=true;
     offersSub.textContent='Pronto verás aquí las ofertas fuertes del día. Mientras, revisa los cupones activos.';
     offers.innerHTML='<div class="box">Pronto verás aquí las ofertas fuertes del día. Mientras, revisa los cupones activos.</div>';
+    return;
   }
+  const dates=list.map(o=>parseDate(o.date)).filter(Boolean);
+  const same=dates.length===list.length&&dates.every(d=>d.toDateString()===dates[0].toDateString());
+  const heading=same?dateLabel(dates[0],true):'Ofertas publicadas';
+  yesterdaySection.hidden=false;
+  if(yt) yt.textContent=heading;
+  if(ys) ys.textContent=list.length+' '+(list.length===1?'oferta':'ofertas')+' · El precio puede haber cambiado.';
+  offersSub.textContent=heading+'. El precio puede haber cambiado.';
+  offers.innerHTML=list.map(o=>{
+    const img=imageUrl(o.image);
+    const label=dateLabel(parseDate(o.date),false);
+    return `<a class="offer-card" href="${esc(o.link)}">${img?`<img src="${esc(img)}" alt="${esc(o.title)}" width="150" height="190" loading="lazy" decoding="async" onerror="this.style.display='none'">`:''}<div class="offer-body"><span class="offer-label">${esc(label)}</span><h3>${esc(o.title)}</h3><div><span class="price">${esc(money(o.price))}</span>${o.before?`<span class="before">${esc(money(o.before))}</span>`:''}</div>${o.note?`<div class="note">${esc(o.note)}</div>`:''}<div class="note">El precio puede haber cambiado.</div><span class="offer-btn">Ver oferta en Mercado Libre</span></div></a>`;
+  }).join('');
+}
+async function loadOffers(){
+  try{
+    const url=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&sheet=Ofertas`;
+    const txt=await (await fetch(url)).text();
+    const json=JSON.parse(txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1));
+    const list=json.table.rows.map(r=>{
+      const c=(r.c||[]).map(x=>x?(x.f||x.v||''):'');
+      return{activo:c[0],date:c[1],title:c[2],price:c[3],before:c[4],image:c[5],link:c[6],note:c[7]};
+    }).filter(o=>String(o.activo).trim().toLowerCase()==='si'&&o.title&&/^https?:\/\//i.test(String(o.link).trim()));
+    if(!list.length) throw new Error('Sin ofertas activas');
+    renderOffers(list);
+  }catch(e){renderOffers(fallbackOffers)}
 }
 function render(rows){
   const seen=new Set();
@@ -348,7 +397,6 @@ function render(rows){
   lastLoad=new Date();
   updated.textContent='Actualizado hoy a las '+lastLoad.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})+'.';
   updatedAgo.textContent='Actualizado ahora';
-  renderOffers();
   bind();
 }
 async function load(){
@@ -369,8 +417,8 @@ setInterval(()=>{
   const mins=Math.floor((Date.now()-lastLoad.getTime())/60000);
   updatedAgo.textContent=mins<1?'Actualizado ahora':`Actualizado hace ${mins} ${mins===1?'minuto':'minutos'}`;
 },30000);
-load();
-setInterval(load,300000);
+load();loadOffers();
+setInterval(()=>{load();loadOffers()},300000);
 </script>
 </body>
 </html>
