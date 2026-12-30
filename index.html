@@ -1,405 +1,76 @@
-<!DOCTYPE html>
-<html lang="es-MX">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El Tío Cupones · Los mejores cupones de Mercado Libre</title>
-<meta name="description" content="El Tío Cupones: códigos de descuento de Mercado Libre actualizados todos los días. Ahorra en tus compras con ofertas verificadas.">
-<meta name="theme-color" content="#5b8571">
-<meta property="og:type" content="website">
-<meta property="og:title" content="El Tío Cupones · Los mejores cupones de Mercado Libre">
-<meta property="og:description" content="Códigos de descuento de Mercado Libre actualizados todos los días.">
-<link rel="icon" type="image/webp" href="mascota.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-<style>
-:root{--sage:#b7d3c4;--sage-deep:#86ab98;--sage-dark:#5b8571;--navy:#1e3a5f;--navy-deep:#142944;--white:#fff;--red:#d1483c;--red-dark:#9e2f25;--ink:#16324a;--cream:#fefaf0;--wa:#1f7a52}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--sage);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.confetti{position:absolute;width:34px;height:34px;opacity:.55;pointer-events:none}.confetti svg{width:100%;height:100%}
-header{position:relative;background:linear-gradient(180deg,var(--sage) 0%,var(--sage-deep) 100%);padding:36px 20px 46px;text-align:center;overflow:hidden}
-.mascot img{width:180px;height:auto;border-radius:18px;display:block;margin:0 auto;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
-.brand-sub{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-deep);opacity:.8;margin:4px 0 12px}
-h1{font-family:'Luckiest Guy','Arial Black',sans-serif;font-weight:400;font-size:clamp(38px,10.5vw,66px);line-height:1.05;margin:0;text-transform:uppercase}
-h1 .line1{display:block;font-size:.66em;color:var(--navy);-webkit-text-stroke:2px var(--white);text-shadow:0 2px 0 rgba(0,0,0,.15)}
-h1 .accent{color:var(--white);-webkit-text-stroke:3px var(--navy);text-shadow:0 3px 0 rgba(0,0,0,.2)}
-.sub{color:var(--navy-deep);font-weight:700;margin-top:16px;font-size:15px}
-.updated{display:inline-block;margin-top:14px;padding:6px 16px;background:rgba(255,255,255,.65);border-radius:999px;font-size:12px;font-weight:800;color:var(--navy-deep)}
-.badges{max-width:960px;margin:-22px auto 0;position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px}
-.badge{background:var(--white);border-radius:14px;padding:14px 6px 10px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.08)}
-.badge-icon{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:18px}
-.badge-label{font-size:10.5px;font-weight:800;color:var(--navy-deep);line-height:1.2;text-transform:uppercase}
-@media(max-width:520px){.badges{grid-template-columns:repeat(2,1fr)}}
-.howto{max-width:960px;margin:26px auto 0;padding:0 16px}
-.howto-box{display:flex;align-items:center;gap:14px;background:var(--white);border:2px solid var(--navy);border-radius:16px;padding:16px 20px;box-shadow:0 5px 0 var(--navy);font-size:13.5px;line-height:1.45}
-.howto-icon{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
-.howto-box strong{display:block;font-size:15px;color:var(--navy-deep);margin-bottom:2px;text-transform:uppercase}
-main{max-width:960px;margin:0 auto;padding:30px 16px 40px}
-.search-input{width:100%;padding:12px 16px;border-radius:999px;border:2px solid var(--sage-dark);background:var(--white);color:var(--ink);font-size:14px;font-weight:600;margin-bottom:12px}
-.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.chip{border:2px solid var(--navy);background:rgba(255,255,255,.35);color:var(--navy-deep);font-weight:800;font-size:12px;text-transform:uppercase;padding:7px 14px;border-radius:999px;cursor:pointer}
-.chip.active{background:var(--navy);color:var(--white)}
-#status{text-align:center;color:var(--navy-deep);font-weight:700;padding:40px 0;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
-.coupon{position:relative;background:var(--cream);color:var(--ink);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;border:2px solid var(--sage-dark);text-decoration:none;transform:rotate(var(--r,0deg));transition:transform .15s,box-shadow .15s;box-shadow:0 6px 0 var(--sage-dark);cursor:pointer}
-.coupon:hover{transform:translateY(-4px) rotate(var(--r,0deg));box-shadow:0 10px 0 var(--sage-dark)}
-.coupon::before,.coupon::after{content:"";position:absolute;width:20px;height:20px;background:var(--sage);border-radius:50%;top:50%;transform:translateY(-50%)}
-.coupon::before{left:-10px}.coupon::after{right:-10px}
-.store-row,.code-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.store{font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:var(--navy)}
-.verified{font-size:9.5px;font-weight:800;color:var(--sage-dark);background:rgba(91,133,113,.15);padding:3px 8px;border-radius:999px}
-.discount{font-family:'Luckiest Guy','Arial Black',sans-serif;font-size:28px;line-height:1.1;text-transform:uppercase;color:var(--red)}
-.desc{font-size:16.5px;font-weight:700;color:#4a4235;min-height:16px}
-.divider{border-top:2px dashed var(--sage-deep);margin:4px 0}
-.code{font-family:'Courier New',monospace;font-weight:900;font-size:15px;letter-spacing:.08em;background:var(--navy);color:var(--white);padding:7px 11px;border-radius:8px}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:var(--white);font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;padding:8px 14px;border-radius:999px;box-shadow:0 3px 0 var(--red-dark);transition:transform .12s}
-.coupon:hover .cta{transform:scale(1.04)}
-.cta.cta-light{background:var(--white);color:var(--navy-deep);box-shadow:0 3px 0 rgba(0,0,0,.22)}
-.uses,.countdown{font-size:12.5px;font-weight:900;color:var(--sage-dark)}
-.countdown.expired{color:var(--red);text-transform:uppercase}
-.no-results{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--navy-deep);font-weight:700}
-.no-results button{margin-top:10px;background:var(--navy);color:#fff;border:0;padding:8px 18px;border-radius:999px;font-weight:800;cursor:pointer}
-.ofertas{max-width:960px;margin:0 auto;padding:10px 16px 30px}
-.ofertas-title{font-family:'Luckiest Guy','Arial Black',sans-serif;font-weight:400;text-align:center;font-size:clamp(26px,7vw,38px);color:var(--navy);text-transform:uppercase;margin:0;-webkit-text-stroke:1.5px var(--white)}
-.ofertas-sub{text-align:center;font-size:13px;font-weight:700;color:var(--navy-deep);margin:6px 0 20px}
-.ofertas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-@media(max-width:520px){.ofertas-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
-.oferta-wrap{perspective:900px;transition:transform .15s}.oferta-wrap:hover{transform:translateY(-4px)}
-.oferta-flip{position:relative;height:100%;transform-style:preserve-3d;transition:transform .45s}
-.oferta-wrap.flipped .oferta-flip{transform:rotateY(180deg)}
-.oferta-face{-webkit-backface-visibility:hidden;backface-visibility:hidden;background:var(--cream);border:2px solid var(--sage-dark);border-radius:14px;overflow:hidden;box-shadow:0 6px 0 var(--sage-dark)}
-.oferta-front{position:relative;height:100%;display:flex;flex-direction:column}
-.oferta-back{position:absolute;inset:0;transform:rotateY(180deg);visibility:hidden;display:flex;flex-direction:column;padding:12px;gap:8px}
-.oferta-wrap.flipped .oferta-back{visibility:visible}.oferta-wrap.flipped .oferta-front{visibility:hidden}
-.oferta{display:flex;flex-direction:column;flex:1;text-decoration:none;color:var(--ink)}
-.oferta-info-btn{border:0;border-top:2px dashed var(--sage-deep);background:var(--cream);color:var(--navy);font:inherit;font-weight:800;font-size:11.5px;padding:8px;cursor:pointer}
-.oferta-back-top{display:flex;align-items:center;gap:8px}
-.oferta-back-btn{width:32px;height:32px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:16px;font-weight:900;cursor:pointer}
-.oferta-back-title{font-size:12px;font-weight:900;color:var(--navy-deep);text-transform:uppercase}
-.oferta-back-text{font-size:12.5px;line-height:1.45;white-space:pre-line;overflow-y:auto;flex:1}
-.oferta-img{position:relative;background:#fff;aspect-ratio:1/1}
-.oferta-img img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
-.oferta-badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:5px 10px;border-radius:999px;z-index:1}
-.oferta-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.oferta-name{font-size:13px;font-weight:800;color:var(--navy-deep);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.oferta-seller{font-size:11px;font-weight:700;color:var(--sage-dark)}
-.oferta-desc{font-size:12px;color:#5a5142;line-height:1.35}
-.oferta-old{font-size:13px;font-weight:700;color:#8a8577;text-decoration:line-through}
-.oferta-price{font-family:'Luckiest Guy','Arial Black',sans-serif;font-size:24px;color:var(--red);line-height:1.1}
-.oferta-uses{font-size:11.5px;font-weight:900;color:var(--sage-dark);margin-bottom:4px}
-.oferta-cta{margin-top:auto;text-align:center;background:var(--navy);color:#fff;font-weight:900;font-size:12px;text-transform:uppercase;padding:9px 8px;border-radius:10px}
-.social{max-width:960px;margin:10px auto 0;padding:24px 16px 6px;text-align:center}
-.social-title{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--navy-deep);margin-bottom:16px}
-.social-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.social-btn{display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy-deep);font-weight:800;font-size:13px;text-decoration:none;padding:10px 18px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.1)}
-.social-btn .ico{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px}
-.disclosure{max-width:960px;margin:14px auto 0;padding:0 16px;text-align:center;font-size:11px;color:var(--navy-deep);opacity:.78;line-height:1.5}
-footer{padding:10px 16px 90px}
-.wa-float{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.28);z-index:50;text-decoration:none}
-.wa-float svg{width:30px;height:30px;fill:#fff}
-.wa-float-label{position:absolute;right:70px;bottom:16px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;padding:8px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
-.wa-float:hover .wa-float-label{opacity:1}
-.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-weight:800;padding:12px 20px;border-radius:10px;opacity:0;transition:all .25s;pointer-events:none;font-size:14px;z-index:200}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="confetti" style="top:20px;left:6%"><svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="20" rx="4" fill="#5b8571" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><text x="20" y="24" font-size="13" fill="#fff" text-anchor="middle" font-weight="900">%</text></svg></div>
-  <div class="confetti" style="top:70px;right:8%"><svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="20" rx="4" fill="#5b8571" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><text x="20" y="24" font-size="13" fill="#fff" text-anchor="middle" font-weight="900">%</text></svg></div>
-  <div class="mascot"><img src="mascota.webp" alt="El Tío Cupones" width="180" height="168"></div>
-  <div class="brand-sub">Cupones y Ofertas ML</div>
-  <h1><span class="line1">El Tío</span><span class="accent">Cupones</span></h1>
-  <p class="sub">Los mejores cupones y descuentos de Mercado Libre, actualizados hoy</p>
-  <div class="updated" id="lastUpdated">⚡ Cupones verificados hoy</div>
-</header>
-
-<div class="badges">
-  <div class="badge"><div class="badge-icon">🏷️</div><div class="badge-label">Descuentos exclusivos</div></div>
-  <div class="badge"><div class="badge-icon">🚚</div><div class="badge-label">Envíos rápidos</div></div>
-  <div class="badge"><div class="badge-icon">🛡️</div><div class="badge-label">Compra segura</div></div>
-  <div class="badge"><div class="badge-icon">❤️</div><div class="badge-label">Miles de productos</div></div>
-</div>
-
-<div class="howto"><div class="howto-box">
-  <div class="howto-icon">👆</div>
-  <div><strong>¿Cómo usar el cupón?</strong>Toca un cupón, copiamos el código automáticamente y te llevamos directo a la oferta en Mercado Libre. Sin vueltas, sin buscar.</div>
-</div></div>
-
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El Tío Cupones en vivo</title><meta name="description" content="Cupones verificados de Mercado Libre con compra mínima, descuento máximo y vencimiento."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#071a4d;color:#fff;padding-bottom:76px}
+header{padding:22px 18px 10px;max-width:760px;margin:auto}h1{margin:0;font-size:34px;line-height:1.05}.sub{color:#dbe6ff;margin:10px 0 4px;line-height:1.45}
+main{max-width:760px;margin:auto;padding:12px 16px 28px}h2{margin:26px 0 12px;font-size:24px}
+.card{display:flex;background:#fff;color:#10215c;border-radius:18px;overflow:hidden;margin:12px 0;box-shadow:0 8px 24px #0005;cursor:pointer}
+.stub{background:#ffe600;min-width:132px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 10px;font-weight:900;font-size:28px;line-height:1.05}
+.stub.sold{background:#fff;color:#d90429}.body{padding:16px;flex:1}.code{font-size:22px;font-weight:800;letter-spacing:.5px}.meta{color:#445;margin:7px 0;line-height:1.45}
+.pill{display:inline-block;background:#d90429;color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;margin-bottom:8px}
+button{border:0;border-radius:12px;padding:13px 16px;font-size:17px;font-weight:800;background:#102a7a;color:#fff;cursor:pointer;min-height:48px}
+button.ok{background:#128c4a}.box{background:#0d2a6e;border:1px solid #ffffff33;border-radius:18px;padding:18px;line-height:1.5}
+.channels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.channels a{text-align:center;text-decoration:none;color:#fff;font-weight:900;padding:16px;border-radius:14px}.wa{background:#1faa55}.tg{background:#229ed9}
+nav{position:fixed;left:0;right:0;bottom:0;background:#041233;display:grid;grid-template-columns:repeat(4,1fr);z-index:5}nav a{color:#fff;text-decoration:none;text-align:center;padding:15px 4px;font-weight:800}nav a.wa2{background:#1faa55}nav a.tg2{background:#229ed9}
+.tabs{display:flex;gap:10px}.tabs button{background:#fff;color:#10215c}.tabs button.active{background:#ffe600}
+@media(max-width:560px){.stub{min-width:104px;font-size:23px}h1{font-size:30px}}
+</style></head><body>
+<header><h1>🐻 El Tío Cupones</h1><p class="sub">Códigos verificados por El Tío Cupones, con su compra mínima, descuento máximo y vencimiento. <span id="updated"></span></p></header>
 <main>
-  <input type="text" class="search-input" id="searchInput" placeholder="🔍 Busca por tienda, banco o monto..." aria-label="Buscar cupones">
-  <div class="chip-row" id="chipRow"></div>
-  <div id="status">Cargando cupones…</div>
-  <div class="grid" id="grid"></div>
+<div class="tabs"><button id="tabCoupons" class="active">Cupones</button><button id="tabOffers">Ofertas</button></div>
+<section id="couponsView"><h2>Cupones de hoy</h2><div id="daily"><div class="box">Cargando cupones…</div></div>
+<h2>Cupón relámpago</h2><div id="flash"></div>
+<div class="channels"><a class="wa" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp · más de 500 ya están dentro</a><a class="tg" href="https://t.me/eltiocupones">Telegram</a></div>
+<div class="box"><b>¿Cómo ver el cupón?</b><br>Toca “Ver y copiar cupón”, se copia completo y pégalo al pagar. Así de fácil.</div>
+<h2>Cupones por categoría</h2><div id="cats"></div></section>
+<section id="offersView" hidden><h2>Ofertas</h2><div class="box">Las ofertas fuertes del día aparecen aquí cuando Pedro las publica. Mientras, revisa los cupones activos y aprovecha antes de que se agoten.</div></section>
 </main>
-
-<section class="ofertas" id="ofertasSection" hidden>
-  <h2 class="ofertas-title">Ofertas que valen la pena</h2>
-  <div class="ofertas-sub">Productos con precio especial en Mercado Libre</div>
-  <div class="ofertas-grid" id="ofertasGrid"></div>
-</section>
-
-<section class="social">
-  <div class="social-title">Síguenos también en</div>
-  <div class="social-grid">
-    <a href="#" id="fbPageLink" class="social-btn" target="_blank" rel="noopener"><span class="ico" style="background:#3b5998">f</span> Facebook</a>
-    <a href="#" id="fbGroupLink" class="social-btn" target="_blank" rel="noopener"><span class="ico" style="background:#2f477a">g</span> Grupo FB</a>
-    <a href="#" id="waChannelLink" class="social-btn" target="_blank" rel="noopener"><span class="ico" style="background:var(--wa)">w</span> WhatsApp</a>
-    <a href="#" id="igLink" class="social-btn" target="_blank" rel="noopener"><span class="ico" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)">i</span> Instagram</a>
-    <a href="#" id="ytLink" class="social-btn" target="_blank" rel="noopener"><span class="ico" style="background:#d1483c">▶</span> YouTube</a>
-    <a href="#" id="ttLink" class="social-btn" target="_blank" rel="noopener"><span class="ico" style="background:#16324a">t</span> TikTok</a>
-  </div>
-</section>
-
-<p class="disclosure">Este es un sitio independiente de cupones y ofertas. No es un sitio oficial de Mercado Libre ni está afiliado, asociado o respaldado por Mercado Libre. Algunos enlaces son enlaces de afiliado: si compras a través de ellos, podemos recibir una comisión, sin costo adicional para ti.</p>
-<footer></footer>
-
-<a href="#" id="waFloat" class="wa-float" target="_blank" rel="noopener" aria-label="Únete a nuestro grupo de WhatsApp">
-  <span class="wa-float-label">Únete a nuestro grupo</span>
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.01 3C9.38 3 4 8.36 4 15c0 2.36.66 4.56 1.8 6.45L4 29l7.73-1.75A11.9 11.9 0 0 0 16.01 27C22.64 27 28 21.64 28 15S22.64 3 16.01 3zm0 21.8c-2.06 0-4-.56-5.67-1.53l-.4-.24-4.34.98.99-4.32-.26-.42A9.75 9.75 0 0 1 6.2 15c0-5.4 4.4-9.8 9.81-9.8 5.4 0 9.8 4.4 9.8 9.8s-4.4 9.8-9.8 9.8zm5.4-7.34c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.34.44-.5.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.91-2.18-.24-.58-.48-.5-.66-.5h-.56c-.2 0-.52.07-.79.37s-1.04 1.02-1.04 2.48 1.06 2.87 1.21 3.07c.15.2 2.09 3.2 5.06 4.48.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.24-.7.24-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
-</a>
-
-<div class="toast" id="toast" role="status">Código copiado ✓</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-
+<nav><a href="#" onclick="show('coupons');return false">Cupones</a><a href="#" onclick="show('offers');return false">Ofertas</a><a class="wa2" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a><a class="tg2" href="https://t.me/eltiocupones">Telegram</a></nav>
 <script>
-var $ = function(id){ return document.getElementById(id); };
-try {
-  var f = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long' }).format(new Date());
-  $('lastUpdated').textContent = '⚡ Cupones verificados hoy ' + f;
-} catch(e){}
-
-var SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ78FaPhtRhWjNC8uHzkLziSqURlcezoNRJIRfV9yQRLAyCe6U14OGo5qDQl0pm6fCAPyAFX0a3ywY1/pub?single=true&output=csv&gid=";
-var COUNTER_BASE = "https://countapi.mileshilliard.com/api/v1";
-var NS = "eltiocupones_com";
-var CK = "eltiocupones_site_cache_v6";
-
-var allCoupons = [], activeStore = "Todos", usingFS = false, usageCounts = {};
-var COLORS = { amarillo:'#FFC72C', rojo:'#E53935', verde:'#43A047', azul:'#1E88E5', celeste:'#4FC3F7', morado:'#8E24AA', purpura:'#8E24AA', rosa:'#EC407A', naranja:'#FB8C00', gris:'#9E9E9E', negro:'#2b2b2b', blanco:'#FFFFFF', cafe:'#795548', turquesa:'#00ACC1', dorado:'#D4AF37' };
-
-function esc(s){ return String(s || "").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,"""); }
-function urlOk(u){ var c = String(u || "").trim(); if(!c || c === "#") return ""; return c.indexOf("http") === 0 ? c : "https://" + c; }
-function slug(t){ return String(t || "").trim().toLowerCase().replace(/á/g,"a").replace(/é/g,"e").replace(/í/g,"i").replace(/ó/g,"o").replace(/ú/g,"u").replace(/[^a-z0-9]+/g,"_").slice(0, 50); }
-function norm(r){ var o = {}; Object.keys(r).forEach(function(k){ o[k.trim().toLowerCase().replace(/á/g,"a").replace(/é/g,"e").replace(/í/g,"i").replace(/ó/g,"o").replace(/ú/g,"u")] = r[k]; }); return o; }
-
-function showToast(m){ var t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 1800); }
-function copyCode(txt){
-  if(!txt) return false;
-  var ta = document.createElement('textarea'); ta.value = txt;
-  ta.style.cssText = 'position:fixed;top:0;left:0;width:2em;height:2em;opacity:0;font-size:16px';
-  document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
-  var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
-  document.body.removeChild(ta);
-  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).catch(function(){});
-  return ok;
+const SHEET='1Wp6-vr91-WNG2E-4_qj-09D9VIiV_RMScVhEvAIi5VQ';
+const fallback=[
+{tienda:'mercado libre',descuento:'10% off',descripcion:'compra minima de $600, descuento tope de $ 75',codigo:'BOOMQUINCENA',link:'https://meli.la/1QRu6Gj',activo:'si',vence:''},
+{tienda:'mercado libre',descuento:'10% off',descripcion:'compra minima de $2,800, descuento tope de $ 350',codigo:'OFFQUINCENA',link:'https://meli.la/2jFGpQC',activo:'si',vence:''},
+{tienda:'mercado libre',descuento:'$720 off',descripcion:'compra minima de $6,000, descuento tope de $ 720',codigo:'TOPQUINCENA',link:'https://meli.la/1Why839',activo:'si',vence:''}];
+function show(v){couponsView.hidden=v!=='coupons';offersView.hidden=v!=='offers';tabCoupons.classList.toggle('active',v==='coupons');tabOffers.classList.toggle('active',v==='offers');scrollTo(0,0)}
+tabCoupons.onclick=()=>show('coupons');tabOffers.onclick=()=>show('offers');
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function masked(code){return esc(String(code).slice(0,4))+'***'}
+function soldOut(r){return /agotado/i.test(r.descuento||'')}
+function card(r,cat){
+ const sold=soldOut(r), disc=esc(String(r.descuento||'').replace(/agotado.*$/i,'').trim().toUpperCase());
+ return `<article class="card" data-link="${esc(r.link)}" data-code="${esc(r.codigo)}">
+ <div class="stub ${sold?'sold':''}">${sold?'AGOTADO':disc}</div>
+ <div class="body">${sold?'<span class="pill">AGOTADO</span>':'<span class="pill">Vence hoy</span>'}
+ ${cat?`<div><b>${esc(r.tienda)}</b></div>`:''}
+ <div class="code">${masked(r.codigo)}</div><div class="meta">${esc(r.descripcion)}${r.vence?'<br>Vence: '+esc(r.vence):''}</div>
+ ${sold?'<div class="meta"><b>Este cupón se agotó.</b> Te avisamos mañana. Suelen salir entre las 8:39 a.m. y las 9:13 a.m.</div>':`<button type="button">Ver y copiar cupón</button>`}
+ </div></article>`}
+function bind(){
+ document.querySelectorAll('.card').forEach(el=>{
+  el.onclick=async e=>{
+   const link=el.dataset.link, code=el.dataset.code, btn=el.querySelector('button');
+   if(btn){try{await navigator.clipboard.writeText(code);btn.textContent='¡Cupón copiado!';btn.classList.add('ok')}catch(_){btn.textContent='Copia: '+code}}
+   if(link) setTimeout(()=>location.href=link,btn?450:0);
+  }})}
+function render(rows){
+ const active=rows.filter(r=>String(r.activo).toLowerCase()==='si'&&r.codigo&&r.link);
+ const daily=active.filter(r=>/mercado libre/i.test(r.tienda)&&!/relámpago|relampago/i.test(r.descuento));
+ const flash=active.filter(r=>/relámpago|relampago/i.test(r.descuento));
+ const cats=active.filter(r=>!daily.includes(r)&&!flash.includes(r));
+ dailyEl.innerHTML=daily.length?daily.map(r=>card(r,false)).join(''):'<div class="box">Ningún cupón del día por ahora. Revisamos cada 5 minutos.</div>';
+ flashEl.innerHTML=flash.length?flash.map(r=>card(r,false)).join(''):'<div class="box">Ningún cupón relámpago por ahora. Revisamos cada 5 minutos. Si sale uno, aparece aquí y avisamos en WhatsApp y Telegram.</div>';
+ catsEl.innerHTML=cats.length?cats.map(r=>card(r,true)).join(''):'<div class="box">Sin cupones de categoría por ahora.</div>';
+ updated.textContent='Actualizado hoy a las '+new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})+'.';
+ bind();
 }
-function isDarkColor(css){
-  try{
-    var p = document.createElement('span'); p.style.color = css; p.style.display = 'none';
-    document.body.appendChild(p); var c = getComputedStyle(p).color; document.body.removeChild(p);
-    var n = c.match(/\d+/g); if(!n || n.length < 3) return false;
-    return (0.299 * n[0] + 0.587 * n[1] + 0.114 * n[2]) / 255 < 0.6;
-  }catch(e){ return false; }
+const dailyEl=document.getElementById('daily'),flashEl=document.getElementById('flash'),catsEl=document.getElementById('cats'),updated=document.getElementById('updated');
+async function load(){
+ try{
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&sheet=Hoja%201`;
+  const txt=await (await fetch(url)).text();
+  const json=JSON.parse(txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1));
+  const rows=json.table.rows.map(r=>{const c=r.c.map(x=>x?(x.f||x.v||''):'' );return{tienda:c[0],descuento:c[1],descripcion:c[2],codigo:c[3],link:c[4],activo:c[5],vence:c[6],color:c[7]}});
+  if(!rows.length) throw 0; render(rows);
+ }catch(e){render(fallback)}
 }
-</script>
-
-<script>
-var socialIds = { facebook:"fbPageLink", grupo:"fbGroupLink", whatsapp:"waChannelLink", instagram:"igLink", youtube:"ytLink", tiktok:"ttLink", grupo_whatsapp:"waFloat" };
-fetch(SHEET + "1718758494&t=" + Date.now()).then(function(r){ return r.text(); }).then(function(t){
-  Papa.parse(t, { header: true, skipEmptyLines: true }).data.map(norm).forEach(function(r){
-    var k = String(r.red || "").trim().toLowerCase();
-    if(socialIds[k] && urlOk(r.link)) $(socialIds[k]).href = urlOk(r.link);
-  });
-}).catch(function(){});
-
-function storeOf(r){ return String(r.tienda || "Mercado Libre").trim(); }
-function buildChips(rows){
-  var row = $('chipRow'); row.innerHTML = "";
-  function mk(lbl, st){
-    var b = document.createElement('button'); b.type = 'button';
-    b.className = 'chip' + (activeStore === st ? ' active' : '');
-    b.textContent = lbl; b.onclick = function(){ activeStore = st; buildChips(allCoupons); applyFilters(); };
-    row.appendChild(b);
-  }
-  mk("Todos (" + rows.length + ")", "Todos");
-  var stores = Array.from(new Set(rows.map(storeOf)));
-  stores.forEach(function(s){ mk(s + " (" + rows.filter(function(r){ return storeOf(r) === s; }).length + ")", s); });
-}
-function applyFilters(){
-  var q = $('searchInput').value.trim().toLowerCase();
-  var f = allCoupons;
-  if(activeStore !== "Todos") f = f.filter(function(r){ return storeOf(r) === activeStore; });
-  if(q) f = f.filter(function(r){ return [r.tienda, r.descripcion, r.descuento].some(function(x){ return String(x || "").toLowerCase().indexOf(q) !== -1; }); });
-  renderGrid(f);
-}
-$('searchInput').oninput = applyFilters;
-
-function tick(){
-  document.querySelectorAll('.countdown[data-vence]').forEach(function(el){
-    var ms = Number(el.getAttribute('data-vence')) - Date.now();
-    if(ms <= 0){ el.textContent = "AGOTADO"; el.classList.add("expired"); return; }
-    var s = Math.floor(ms/1000), d = Math.floor(s/86400), h = Math.floor((s%86400)/3600), m = Math.floor((s%3600)/60), sec = s%60;
-    var pad = function(n){ return n < 10 ? "0" + n : String(n); };
-    el.textContent = "⏳ Vence en " + (d > 0 ? d + "d " + pad(h) + "h " + pad(m) + "m" : pad(h) + ":" + pad(m) + ":" + pad(sec));
-    el.classList.remove("expired");
-  });
-}
-setInterval(tick, 1000);
-
-function syncCounts(sel, fn){
-  document.querySelectorAll(sel).forEach(function(el){
-    var k = el.getAttribute('data-key');
-    fetch(COUNTER_BASE + "/get/" + k).then(function(r){ return r.json(); }).then(function(d){
-      var n = parseInt(d.value, 10); if(!isNaN(n)){ usageCounts[k] = n; el.textContent = fn(n); }
-    }).catch(function(){});
-  });
-}
-function hitCount(k, el, fn){
-  usageCounts[k] = (usageCounts[k] || 0) + 1;
-  if(el) el.textContent = fn(usageCounts[k]);
-  fetch(COUNTER_BASE + "/hit/" + k).then(function(r){ return r.json(); }).then(function(d){
-    var n = parseInt(d.value, 10); if(!isNaN(n) && el){ usageCounts[k] = n; el.textContent = fn(n); }
-  }).catch(function(){});
-}
-</script>
-
-<script>
-var fmtUse = function(n){ return "📋 " + n + (n === 1 ? " uso" : " usos"); };
-var fmtClk = function(n){ return "👆 " + n + (n === 1 ? " clic" : " clics"); };
-
-function renderGrid(list){
-  var grid = $('grid'); grid.innerHTML = "";
-  if(!list.length){
-    grid.innerHTML = '<div class="no-results">No encontramos cupones con esa búsqueda.<br><button type="button" id="clrBtn">Ver todos los cupones</button></div>';
-    $('clrBtn').onclick = function(){ $('searchInput').value = ""; activeStore = "Todos"; buildChips(allCoupons); applyFilters(); };
-    return;
-  }
-  list.forEach(function(r, i){
-    var link = urlOk(r.link); if(!link) return;
-    var st = storeOf(r), code = String(r.codigo || "").trim();
-    var mask = code ? code.slice(0, Math.min(3, code.length)) + "****" : "VER OFERTA";
-    var key = NS + "_" + slug(st) + "_" + slug(code || r.descuento || "oferta");
-    var rawV = String(r.vence || "").trim();
-    var vd = rawV ? new Date(rawV.indexOf(" ") !== -1 && rawV.indexOf("T") === -1 ? rawV.replace(" ", "T") : rawV) : null;
-    var vTime = (vd && !isNaN(vd.getTime())) ? vd.getTime() : 0;
-
-    var a = document.createElement('a');
-    a.className = "coupon"; a.href = link; a.target = "_blank"; a.rel = "noopener sponsored";
-    a.style.setProperty("--r", i % 2 === 0 ? "-0.6deg" : "0.6deg");
-    a.innerHTML = '<div class="store-row"><span class="store">' + esc(st) + '</span><span class="verified">✓ Verificado hoy</span></div>' +
-      '<div class="discount">' + esc(r.descuento || "Oferta especial") + '</div>' +
-      '<div class="desc">' + esc(r.descripcion || "") + '</div>' +
-      '<div class="divider"></div>' +
-      '<div class="code-row"><span class="code">' + esc(mask) + '</span><span class="cta">' + (code ? "Copiar y ver →" : "Ver oferta →") + '</span></div>' +
-      '<div class="code-row"><span class="uses" data-key="' + key + '">' + fmtUse(usageCounts[key] || 0) + '</span>' +
-      (vTime ? '<span class="countdown" data-vence="' + vTime + '"></span>' : '') + '</div>';
-
-    var rawCol = String(r.color || "").trim().toLowerCase();
-    var bg = COLORS[rawCol] || String(r.color || "").trim();
-    if(bg){
-      a.style.backgroundColor = bg;
-      if(isDarkColor(bg)){
-        ['.store','.discount','.desc','.uses','.countdown'].forEach(function(s){ var el = a.querySelector(s); if(el) el.style.color = "#ffffff"; });
-        var ctaEl = a.querySelector('.cta'); if(ctaEl) ctaEl.classList.add('cta-light');
-      }
-    }
-    a.onclick = function(){
-      if(code) showToast(copyCode(code) ? "Código " + code + " copiado ✓" : "Tu código: " + code);
-      hitCount(key, a.querySelector('.uses'), fmtUse);
-    };
-    grid.appendChild(a);
-  });
-  tick(); syncCounts('.uses[data-key]', fmtUse);
-}
-
-function renderCoupons(rows){
-  allCoupons = (rows || []).filter(function(r){ return String(r.activo || "si").trim().toLowerCase() !== "no" && urlOk(r.link); });
-  var st = $('status');
-  if(!allCoupons.length){ $('grid').innerHTML = ""; $('chipRow').innerHTML = ""; st.textContent = "No hay cupones activos en este momento."; st.hidden = false; return; }
-  st.hidden = true; buildChips(allCoupons); applyFilters();
-}
-
-function renderOfertas(rows){
-  var sec = $('ofertasSection'), grid = $('ofertasGrid');
-  if(grid.querySelector('.oferta-wrap.flipped')) return;
-  var items = (rows || []).filter(function(r){
-    var p = parseFloat(String(r.precio || "").replace(/[^0-9.]/g, ""));
-    return String(r.activo || "si").trim().toLowerCase() !== "no" && String(r.titulo || "").trim() && urlOk(r.link) && !isNaN(p);
-  });
-  if(!items.length){ sec.hidden = true; grid.innerHTML = ""; return; }
-  grid.innerHTML = items.map(function(r){
-    var pr = parseFloat(String(r.precio || "").replace(/[^0-9.]/g, ""));
-    var an = parseFloat(String(r.precio_antes || r["precio antes"] || "").replace(/[^0-9.]/g, ""));
-    var desc = !isNaN(an) && an > pr, pct = desc ? Math.round((1 - pr / an) * 100) : 0;
-    var fmt = function(n){ return "$" + n.toLocaleString("es-MX", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
-    var key = NS + "_oferta_" + slug(r.titulo), instr = String(r.instrucciones || "").trim(), img = String(r.imagen || "").trim();
-    return '<div class="oferta-wrap"><div class="oferta-flip"><div class="oferta-face oferta-front">' +
-      '<a class="oferta" href="' + esc(urlOk(r.link)) + '" target="_blank" rel="noopener sponsored">' +
-      '<div class="oferta-img">' + (pct >= 1 ? '<span class="oferta-badge">' + pct + '% OFF</span>' : '') +
-      (img ? '<img src="' + esc(img) + '" alt="' + esc(r.titulo) + '" loading="lazy" referrerpolicy="no-referrer">' : '') + '</div>' +
-      '<div class="oferta-body"><div class="oferta-name">' + esc(r.titulo) + '</div>' +
-      (r.vendedor ? '<div class="oferta-seller">Vendido por ' + esc(r.vendedor) + '</div>' : '') +
-      (r.descripcion ? '<div class="oferta-desc">' + esc(r.descripcion) + '</div>' : '') +
-      (desc ? '<div class="oferta-old">' + fmt(an) + '</div>' : '') +
-      '<div class="oferta-price">' + fmt(pr) + '</div>' +
-      '<div class="oferta-uses" data-key="' + key + '">' + fmtClk(usageCounts[key] || 0) + '</div>' +
-      '<div class="oferta-cta">Ver oferta →</div></div></a>' +
-      (instr ? '<button type="button" class="oferta-info-btn">ⓘ Instrucciones</button>' : '') + '</div>' +
-      (instr ? '<div class="oferta-face oferta-back"><div class="oferta-back-top"><button type="button" class="oferta-back-btn">←</button><span class="oferta-back-title">Instrucciones</span></div><div class="oferta-back-text">' + esc(instr) + '</div></div>' : '') +
-      '</div></div>';
-  }).join("");
-  sec.hidden = false; syncCounts('.oferta-uses[data-key]', fmtClk);
-}
-
-$('ofertasGrid').onclick = function(e){
-  var inf = e.target.closest('.oferta-info-btn'); if(inf){ inf.closest('.oferta-wrap').classList.add('flipped'); return; }
-  var bck = e.target.closest('.oferta-back-btn'); if(bck){ bck.closest('.oferta-wrap').classList.remove('flipped'); return; }
-  var a = e.target.closest('a.oferta'); if(a){ var el = a.querySelector('.oferta-uses'); if(el) hitCount(el.getAttribute('data-key'), el, fmtClk); }
-};
-</script>
-
-<script>
-function applyData(d){
-  var c = (Array.isArray(d.cupones) ? d.cupones : []).slice().sort(function(a,b){ return (Number(a.orden)||99) - (Number(b.orden)||99); });
-  var o = Array.isArray(d.ofertas) ? d.ofertas : [];
-  if(c.length) renderCoupons(c);
-  if(o.length) renderOfertas(o);
-}
-try{ var mem = JSON.parse(localStorage.getItem(CK) || "null"); if(mem && mem.cupones && mem.cupones.length) applyData(mem); }catch(e){}
-
-function loadSheets(){
-  fetch(SHEET + "0&t=" + Date.now()).then(function(r){ return r.text(); }).then(function(t){
-    if(!usingFS) renderCoupons(Papa.parse(t, { header: true, skipEmptyLines: true }).data.map(norm));
-  }).catch(function(){});
-  fetch(SHEET + "527305852&t=" + Date.now()).then(function(r){ return r.text(); }).then(function(t){
-    if(!usingFS) renderOfertas(Papa.parse(t, { header: true, skipEmptyLines: true }).data.map(norm));
-  }).catch(function(){});
-}
-
-firebase.initializeApp({
-  apiKey: "AIzaSyCikdrkep__NflYuxg-eA3RkxEubohV5FU",
-  authDomain: "el-tio-cupones.firebaseapp.com",
-  projectId: "el-tio-cupones",
-  storageBucket: "el-tio-cupones.firebasestorage.app",
-  messagingSenderId: "941147559112",
-  appId: "1:941147559112:web:53771ba7eb0e0b5e4001fd"
-});
-firebase.firestore().collection("site").doc("data").onSnapshot(function(s){
-  if(s.exists && s.data()){
-    var d = s.data();
-    if((d.cupones && d.cupones.length) || (d.ofertas && d.ofertas.length)){
-      usingFS = true; applyData(d);
-      try{ localStorage.setItem(CK, JSON.stringify(d)); }catch(e){}
-      return;
-    }
-  }
-  if(!usingFS) loadSheets();
-}, function(){ if(!usingFS) loadSheets(); });
-</script>
-</body>
-</html>
+load();setInterval(load,300000);
+</script></body></html>
