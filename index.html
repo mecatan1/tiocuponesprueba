@@ -79,7 +79,11 @@ h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;margin:0 0 8px;display:f
 .follow .f-icon{font-size:34px;color:#ffc400}
 .follow h3{margin:14px 0 6px;font-size:24px}
 .follow p{margin:0;color:#b9c9ee}
-.offer-card{display:flex;gap:20px;align-items:center;background:#fff;color:#0a1c4d;border-radius:22px;padding:24px;margin:16px 0;text-decoration:none;box-shadow:0 14px 30px #0005}
+.offer-card{display:flex;gap:22px;align-items:stretch;background:#fff;color:#0a1c4d;border-radius:22px;padding:20px;margin:16px 0;text-decoration:none;box-shadow:0 14px 30px #0005}
+.offer-card img{width:150px;min-height:190px;object-fit:cover;object-position:center top;border-radius:16px;background:#ffe600;flex:0 0 auto}
+.offer-body{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+.offer-label{display:inline-block;background:#d90429;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:950;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
+.offer-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;padding-top:16px;background:#0a1c4d;color:#fff;border-radius:14px;padding:14px 20px;font-weight:900;min-height:52px}
 .offer-card h3{margin:0 0 8px;font-size:23px}
 .offer-card .price{font-size:30px;font-weight:950}
 .offer-card .before{color:#7a879f;text-decoration:line-through;margin-left:10px;font-weight:700}
@@ -93,7 +97,7 @@ nav .active{color:#ffe600}
  h1{margin-top:38px}.grid,.channels,.steps,.follow{grid-template-columns:1fr}
  .card{min-height:168px}.stub{min-width:112px;width:31%;padding:18px 8px}.body{padding:20px}.amounts{gap:12px}.amounts b{font-size:23px}
  .grid .stub{min-width:112px}.copy-btn{font-size:17px;padding:15px 12px}
- .yesterday{align-items:flex-start}.channel{padding:22px}
+ .yesterday{align-items:flex-start}.channel{padding:22px}.offer-card{gap:16px;padding:16px}.offer-card img{width:104px;min-height:150px}.offer-btn{width:100%}
 }
 </style>
 </head>
@@ -181,7 +185,7 @@ nav .active{color:#ffe600}
 <div id="offersView" hidden>
   <section aria-labelledby="offersTitle">
     <h2 id="offersTitle">🏷️ Ofertas</h2>
-    <p class="section-sub" id="offersSub">Ofertas fuertes del día cuando estén publicadas.</p>
+    <p class="section-sub" id="offersSub">Pronto verás aquí las ofertas fuertes del día. Mientras, revisa los cupones activos.</p>
     <div id="offers"></div>
   </section>
 </div>
@@ -208,9 +212,9 @@ const fallback=[
 {tienda:'JUGUETES JANSEK 🧸',descuento:'5% off',descripcion:'compra minima de $899, descuento tope de $ 100',codigo:'JUGUETESDICIEMBRE',link:'https://meli.la/2Qq3tU3',activo:'si',vence:'2026-12-31'},
 {tienda:'CROC BEAUTY 💇🏻',descuento:'10% off',descripcion:'compra minima de $4,999, descuento tope de $ 525',codigo:'CROCBEAUTY',link:'https://meli.la/1gh2jHk',activo:'si',vence:'2026-12-31'}];
 const yesterdayOffers=[
-{title:'Croquetas Hi Multi Pro 15 kg',price:'$684',before:'$744',note:'Precio con cupón · puede haber cambiado',link:'https://meli.la/2odQNrd'},
-{title:'Sérum Garnier 30 ml',price:'$122.02',before:'$250',note:'Precio de ayer · puede haber cambiado',link:'https://meli.la/1N2nz6q'},
-{title:'Limpiador Garnier 200 ml',price:'$143',before:'$220',note:'Precio de ayer · puede haber cambiado',link:'https://meli.la/2A579uj'}];
+{title:'Croquetas Hi Multi Pro 15 kg',image:'oferta-croquetas.jpg',price:'$684',before:'$744',note:'Precio con cupón · puede haber cambiado',link:'https://meli.la/2odQNrd'},
+{title:'Sérum Garnier 30 ml',image:'oferta-serum.jpg',price:'$122.02',before:'$250',note:'Precio de ayer · puede haber cambiado',link:'https://meli.la/1N2nz6q'},
+{title:'Limpiador Garnier 200 ml',image:'oferta-limpiador.jpg',price:'$143',before:'$220',note:'Precio de ayer · puede haber cambiado',link:'https://meli.la/2A579uj'}];
 const categoryLabels={MCONECTDIC:'Productos seleccionados',TOYSMELI:'Juguetes y bebés',ENERAUTO:'Autos',PETFOOD15:'Mascotas',JUGUETESDICIEMBRE:'Juguetes Jansek',CROCBEAUTY:'Belleza'};
 let lastLoad=null;
 const dailyEl=document.getElementById('daily'),flashEl=document.getElementById('flash'),catsEl=document.getElementById('cats');
@@ -303,10 +307,10 @@ function renderOffers(){
   yesterdaySection.hidden=!showYesterday;
   if(showYesterday){
     offersSub.textContent='Ofertas de ayer · 29 de diciembre. El precio puede haber cambiado.';
-    offers.innerHTML=yesterdayOffers.map(o=>`<a class="offer-card" href="${esc(o.link)}"><div><h3>${esc(o.title)}</h3><span class="price">${esc(o.price)}</span><span class="before">${esc(o.before)}</span><div class="note">${esc(o.note)}</div></div></a>`).join('');
+    offers.innerHTML=yesterdayOffers.map(o=>`<a class="offer-card" href="${esc(o.link)}"><img src="${esc(o.image)}" alt="${esc(o.title)}" loading="lazy"><div class="offer-body"><span class="offer-label">Ofertas de ayer · 29 de diciembre</span><h3>${esc(o.title)}</h3><div><span class="price">${esc(o.price)}</span><span class="before">${esc(o.before)}</span></div><div class="note">El precio puede haber cambiado.</div><span class="offer-btn">Ver oferta en Mercado Libre</span></div></a>`).join('');
   }else{
-    offersSub.textContent='Las ofertas fuertes del día aparecen aquí cuando estén publicadas.';
-    offers.innerHTML='<div class="box">Mientras, revisa los cupones activos y aprovecha antes de que se agoten.</div>';
+    offersSub.textContent='Pronto verás aquí las ofertas fuertes del día. Mientras, revisa los cupones activos.';
+    offers.innerHTML='<div class="box">Pronto verás aquí las ofertas fuertes del día. Mientras, revisa los cupones activos.</div>';
   }
 }
 function render(rows){
