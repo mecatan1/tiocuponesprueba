@@ -208,7 +208,7 @@ const SHEET='1pSiPwhk_NJ8w5aab8zueiAlSDODwGcWmuJJBSMQZ7Nw';
 const fallback=[
 {tienda:'mercado libre',descuento:'10% off',descripcion:'compra minima de $600, descuento tope de $ 75',codigo:'BOOMQUINCENA',link:'https://meli.la/1QRu6Gj',activo:'si',vence:''},
 {tienda:'mercado libre',descuento:'10% off',descripcion:'compra minima de $2,800, descuento tope de $ 350',codigo:'OFFQUINCENA',link:'https://meli.la/2jFGpQC',activo:'si',vence:''},
-{tienda:'mercado libre',descuento:'$720 off',descripcion:'compra minima de $6,000, descuento tope de $ 720',codigo:'TOPQUINCENA',link:'https://meli.la/1Why839',activo:'si',vence:''},
+{tienda:'mercado libre',descuento:'$720 off · POR AGOTARSE',descripcion:'compra minima de $6,000, descuento tope de $ 720',codigo:'TOPQUINCENA',link:'https://meli.la/1Why839',activo:'si',vence:''},
 {tienda:'Productos seleccionados',descuento:'10% off',descripcion:'compra minima de $500, descuento tope de $ 60',codigo:'MCONECTDIC',link:'https://meli.la/1jA7N6D',activo:'si',vence:'2026-12-31'},
 {tienda:'TOYS & BABIES 🧸',descuento:'13% off',descripcion:'compra minima de $600, descuento tope de $ 180',codigo:'TOYSMELI',link:'https://meli.la/23cprLB',activo:'si',vence:'2026-12-30'},
 {tienda:'AUTOS',descuento:'10% off',descripcion:'compra minima de $1,199, descuento tope de $ 1,000',codigo:'ENERAUTO',link:'https://meli.la/2JaWuTB',activo:'si',vence:'2026-12-31'},
@@ -249,13 +249,14 @@ shareBtn.onclick=async()=>{
 };
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function masked(code){return esc(String(code||'').slice(0,4))+'***'}
-function soldOut(r){return /agotado/i.test(r.descuento||'')}
+function soldOut(r){return /\bagotado\b/i.test(r.descuento||'')}
+function almostOut(r){return /por agotarse/i.test((r.descuento||'')+' '+(r.descripcion||''))}
 function amounts(r){
   const found=String(r.descripcion||'').match(/\$ ?[\d,]+(?:\.\d+)?/g)||[];
   return {min:found[0]?found[0].replace('$ ','$'):'—',cap:found[1]?found[1].replace('$ ','$'):'—'};
 }
 function discountParts(r){
-  const clean=String(r.descuento||'').replace(/agotado.*$/i,'').replace(/relámpago|relampago/gi,'').replace(/solo productos seleccionados/gi,'').trim();
+  const clean=String(r.descuento||'').replace(/·?\s*por agotarse.*$/i,'').replace(/agotado.*$/i,'').replace(/relámpago|relampago/gi,'').replace(/solo productos seleccionados/gi,'').trim();
   const m=clean.match(/^(\$?[\d,]+%?)\s*(off)?$/i);
   if(m) return {big:m[1],off:'OFF'};
   return {big:clean.toUpperCase(),off:''};
@@ -272,7 +273,7 @@ function expiryLabel(r){
   return 'Vigente hasta el '+d.toLocaleDateString('es-MX',{day:'numeric',month:'short'}).replace('.','');
 }
 function card(r,cat){
-  const sold=soldOut(r), disc=discountParts(r), amt=amounts(r);
+  const sold=soldOut(r), almost=!sold&&almostOut(r), disc=discountParts(r), amt=amounts(r);
   const label=cat?(categoryLabels[r.codigo]||String(r.tienda||'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').trim()):'';
   const expiry=expiryLabel(r);
   return `<article class="card" data-link="${esc(r.link)}" data-code="${esc(r.codigo)}" tabindex="0" role="button" aria-label="Ver y copiar cupón ${masked(r.codigo)}">
@@ -286,7 +287,7 @@ function card(r,cat){
       </div>
       ${sold
         ?'<span class="vence">AGOTADO</span><div class="meta"><b>Este cupón se agotó.</b> Te avisamos mañana. Suelen salir entre las 8:39 a.m. y las 9:13 a.m.</div>'
-        :`${expiry==='VENCE HOY'?'<span class="vence">VENCE HOY</span>':`<span class="vigencia">${esc(expiry)}</span>`}
+        :`${almost?'<span class="vence">⏰ Por agotarse</span> ':''}${expiry==='VENCE HOY'?'<span class="vence">VENCE HOY</span>':`<span class="vigencia">${esc(expiry)}</span>`}
           <button class="copy-btn" type="button">👁 Ver y copiar cupón</button>`}
     </div>
   </article>`;
