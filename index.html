@@ -29,7 +29,13 @@ const SHEET='1Wp6-vr91-WNG2E-4_qj-09D9VIiV_RMScVhEvAIi5VQ';
 const fallback=[
 {tienda:'mercado libre',descuento:'10% off',descripcion:'compra minima de $600, descuento tope de $ 75',codigo:'BOOMQUINCENA',link:'https://meli.la/1QRu6Gj',activo:'si',vence:''},
 {tienda:'mercado libre',descuento:'10% off',descripcion:'compra minima de $2,800, descuento tope de $ 350',codigo:'OFFQUINCENA',link:'https://meli.la/2jFGpQC',activo:'si',vence:''},
-{tienda:'mercado libre',descuento:'$720 off',descripcion:'compra minima de $6,000, descuento tope de $ 720',codigo:'TOPQUINCENA',link:'https://meli.la/1Why839',activo:'si',vence:''}];
+{tienda:'mercado libre',descuento:'$720 off',descripcion:'compra minima de $6,000, descuento tope de $ 720',codigo:'TOPQUINCENA',link:'https://meli.la/1Why839',activo:'si',vence:''},
+{tienda:'Productos seleccionados',descuento:'10% off',descripcion:'compra minima de $500, descuento tope de $ 60',codigo:'MCONECTDIC',link:'https://meli.la/1jA7N6D',activo:'si',vence:'2026-12-31'},
+{tienda:'TOYS & BABIES 🧸',descuento:'13% off',descripcion:'compra minima de $600, descuento tope de $ 180',codigo:'TOYSMELI',link:'https://meli.la/23cprLB',activo:'si',vence:'2026-12-30'},
+{tienda:'AUTOS',descuento:'10% off',descripcion:'compra minima de $1,199, descuento tope de $ 1,000',codigo:'ENERAUTO',link:'https://meli.la/2JaWuTB',activo:'si',vence:'2026-12-31'},
+{tienda:'MASCOTAS 🐾',descuento:'15% off',descripcion:'compra minima de $2,500, descuento tope de $ 500',codigo:'PETFOOD15',link:'https://meli.la/1cadVNC',activo:'si',vence:'2026-12-31'},
+{tienda:'JUGUETES JANSEK 🧸',descuento:'5% off',descripcion:'compra minima de $899, descuento tope de $ 100',codigo:'JUGUETESDICIEMBRE',link:'https://meli.la/2Qq3tU3',activo:'si',vence:'2026-12-31'},
+{tienda:'CROC BEAUTY 💇🏻',descuento:'10% off',descripcion:'compra minima de $4,999, descuento tope de $ 525',codigo:'CROCBEAUTY',link:'https://meli.la/1gh2jHk',activo:'si',vence:'2026-12-31'}];
 function show(v){couponsView.hidden=v!=='coupons';offersView.hidden=v!=='offers';tabCoupons.classList.toggle('active',v==='coupons');tabOffers.classList.toggle('active',v==='offers');scrollTo(0,0)}
 tabCoupons.onclick=()=>show('coupons');tabOffers.onclick=()=>show('offers');
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -53,7 +59,7 @@ function bind(){
   }})}
 function render(rows){
  const active=rows.filter(r=>String(r.activo).toLowerCase()==='si'&&r.codigo&&r.link);
- const daily=active.filter(r=>/mercado libre/i.test(r.tienda)&&!/relámpago|relampago/i.test(r.descuento));
+ const daily=active.filter(r=>/mercado libre/i.test(r.tienda)&&!/relámpago|relampago|seleccionados/i.test(r.descuento));
  const flash=active.filter(r=>/relámpago|relampago/i.test(r.descuento));
  const cats=active.filter(r=>!daily.includes(r)&&!flash.includes(r));
  dailyEl.innerHTML=daily.length?daily.map(r=>card(r,false)).join(''):'<div class="box">Ningún cupón del día por ahora. Revisamos cada 5 minutos.</div>';
