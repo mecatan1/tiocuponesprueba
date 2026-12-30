@@ -42,7 +42,7 @@ h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;margin:0 0 8px;display:f
 .stub .big{font-size:clamp(42px,6vw,64px);font-weight:950;letter-spacing:-.05em;line-height:.95}
 .stub .off{font-size:20px;font-weight:950;letter-spacing:.35em;margin-top:8px}
 .stub.sold{background:#fff;color:#d90429}
-.stub.sold .big{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em}
+.stub.sold{background:#fff1f2}.stub.sold .big{font-size:clamp(17px,4.6vw,30px);letter-spacing:.04em;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
 .body{flex:1;padding:26px 30px;min-width:0}
 .cat-label{color:#5b6b8f;font-weight:900;letter-spacing:.09em;text-transform:uppercase;font-size:14px;line-height:1.35;margin-bottom:5px}
 .code{font-size:clamp(28px,4vw,38px);font-weight:950;letter-spacing:.01em;line-height:1.05}
@@ -262,7 +262,7 @@ function soldOut(r){return /\bagotado\b/i.test(r.descuento||'')}
 function almostOut(r){return /por agotarse/i.test((r.descuento||'')+' '+(r.descripcion||''))}
 function amounts(r){
   const found=String(r.descripcion||'').match(/\$ ?[\d,]+(?:\.\d+)?/g)||[];
-  return {min:found[0]?found[0].replace('$ ','$'):'—',cap:found[1]?found[1].replace('$ ','$'):'—'};
+  const clean=v=>v?v.replace('$ ','$').replace(/,$/,''):'—';return {min:clean(found[0]),cap:clean(found[1])};
 }
 function discountParts(r){
   const clean=String(r.descuento||'').replace(/·?\s*por agotarse.*$/i,'').replace(/agotado.*$/i,'').replace(/relámpago|relampago/gi,'').replace(/solo productos seleccionados/gi,'').trim();
