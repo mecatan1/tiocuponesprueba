@@ -6,6 +6,12 @@
 <title>El Tío Cupones en vivo · Cupones de Mercado Libre de hoy</title>
 <meta name="description" content="Códigos verificados por El Tío Cupones, con su compra mínima, descuento máximo y vencimiento.">
 <link rel="icon" href="logo.jpg">
+<link rel="canonical" href="https://mecatan1.github.io/tiocuponesprueba/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Tío Cupones en vivo">
+<meta property="og:description" content="Cupones de Mercado Libre de hoy, verificados. ¿Por qué pagar de más?">
+<meta property="og:image" content="https://mecatan1.github.io/tiocuponesprueba/logo.jpg">
+<meta name="twitter:card" content="summary">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -198,7 +204,7 @@ nav a.nav-wa{color:#25d366!important}nav a.nav-tg{color:#2aabee!important}nav a.
 
 <nav>
   <button type="button" id="navCoupons" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M16 8l-8 8"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg><span>Cupones</span></button>
-  <button type="button" id="navOffers"><span class="icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg><span class="badge" id="offersBadge">3</span></span><span>Ofertas</span></button>
+  <button type="button" id="navOffers"><span class="icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg><span class="badge" id="offersBadge">5</span></span><span>Ofertas</span></button>
   <a class="nav-wa" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
   <a class="nav-tg" href="https://t.me/eltiocupones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>Telegram</span></a>
 </nav>
@@ -289,7 +295,7 @@ function card(r,cat){
         <div><span>Descuento máximo</span><b>${esc(amt.cap)}</b></div>
       </div>
       ${sold
-        ?'<span class="vence">AGOTADO</span><div class="meta"><b>Este cupón se agotó.</b> Te avisamos mañana. Suelen salir entre las 8:39 a.m. y las 9:13 a.m.</div>'
+        ?'<span class="vence">AGOTADO</span><div class="meta"><b>Este cupón se agotó.</b> Te avisamos mañana. Revisamos cada 5 minutos por si se reactiva.</div>'
         :`${almost?'<span class="vence">⏰ Por agotarse</span> ':''}${expiry==='VENCE HOY'?'<span class="vence">VENCE HOY</span>':`<span class="vigencia">${esc(expiry)}</span>`}
           <button class="copy-btn" type="button">👁 Ver y copiar cupón</button>`}
     </div>
@@ -335,7 +341,7 @@ function imageUrl(v){
   return v.replace(/^\.\//,'');
 }
 function money(v){v=String(v||'').trim();if(!v)return '';return /^\$/.test(v)?v:'$'+v.replace(/^\$\s*/,'')}
-function renderOffers(list){
+function renderOffers(list){list=[...list].sort((a,b)=>String(b.fecha||b.date||"").localeCompare(String(a.fecha||a.date||"")));
   list=(list||[]).filter(o=>o&&o.title&&o.link);
   const badge=document.getElementById('offersBadge');if(badge){badge.textContent=list.length;badge.style.display=list.length?'grid':'none'}
   const yt=document.getElementById('yesterdayTitle'),ys=document.getElementById('yesterdaySub');
@@ -397,7 +403,7 @@ function render(rows){
     flashEl.innerHTML=(flash.length?flash.map(r=>card(r,false)).join(''):'')+
       `<div class="box flash-box">⚡ <b>Te recomendamos usar los cupones lo antes posible porque se agotan en cualquier momento.</b> Si sale un cupón relámpago o se reactiva uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>`;
   }else{
-    flashEl.innerHTML='<div class="box">⚡ <b>Ningún cupón relámpago por ahora.</b> Revisamos cada 5 minutos. Si sale uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>';
+    flashEl.innerHTML=(flash.length?flash.map(r=>card(r,false)).join(''):'')+'<div class="box">⚡ <b>'+(flash.length?'Este relámpago ya se agotó.':'Ningún cupón relámpago por ahora.')+'</b> Revisamos cada 5 minutos. Si sale uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>';
   }
 
   catsEl.innerHTML=cats.length
