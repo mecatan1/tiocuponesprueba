@@ -250,7 +250,7 @@ function show(v){
 navCoupons.onclick=()=>show('coupons');
 navOffers.onclick=()=>show('offers');
 yesterdayLink.onclick=e=>{e.preventDefault();show('offers')};
-refreshBtn.onclick=()=>{load();loadOffers()};
+refreshBtn.onclick=async()=>{refreshBtn.textContent='↻ Actualizando…';refreshBtn.disabled=true;await Promise.allSettled([load(),loadOffers()]);refreshBtn.textContent='✓ Actualizado';setTimeout(()=>{refreshBtn.textContent='↻ Actualizar';refreshBtn.disabled=false},1800)};
 shareBtn.onclick=async()=>{
   const data={title:'El Tío Cupones en vivo',text:'Cupones de Mercado Libre de hoy en El Tío Cupones',url:location.href};
   try{
@@ -412,7 +412,7 @@ function render(rows){
     ?cats.map(r=>card(r,true)).join('')
     :'<div class="box">Sin cupones de categoría por ahora.</div>';
   lastLoad=new Date();
-  updated.textContent='Actualizado hoy a las '+lastLoad.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})+'.';
+  updated.textContent='Actualizado hoy a las '+lastLoad.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
   updatedAgo.textContent='Actualizado ahora';
   bind();
 }
