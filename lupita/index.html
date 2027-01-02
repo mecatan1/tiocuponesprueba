@@ -168,13 +168,9 @@ nav a.nav-wa{color:#25d366!important}nav a.nav-tg{color:#2aabee!important}nav a.
   </section>
 
   <div class="channels">
-    <a class="channel wa" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">
+    <a class="channel wa" href="https://whatsapp.com/channel/0029VbENBpJ1SWssLDQmBE3f">
       <span class="ch-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
       <span><h3>Canal de WhatsApp</h3><p>Avisos de cupones en cuanto salen</p></span>
-    </a>
-    <a class="channel tg" href="https://t.me/eltiocupones">
-      <span class="ch-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span>
-      <span><h3>Canal de Telegram</h3><p>Cupones y ofertas todos los días</p></span>
     </a>
   </div>
 
@@ -210,8 +206,7 @@ nav a.nav-wa{color:#25d366!important}nav a.nav-tg{color:#2aabee!important}nav a.
 <nav>
   <button type="button" id="navCoupons" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M16 8l-8 8"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg><span>Cupones</span></button>
   <button type="button" id="navOffers"><span class="icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg><span class="badge" id="offersBadge">5</span></span><span>Ofertas</span></button>
-  <a class="nav-wa" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
-  <a class="nav-tg" href="https://t.me/eltiocupones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>Telegram</span></a>
+  <a class="nav-wa" href="https://whatsapp.com/channel/0029VbENBpJ1SWssLDQmBE3f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
 </nav>
 
 <script>
@@ -402,13 +397,13 @@ function render(rows){
     :'Revisamos cada minuto y avisamos en cuanto salgan.';
   dailyEl.innerHTML=daily.length
     ?daily.map(r=>card(r,false)).join('')
-    :'<div class="box"><b>Ningún cupón del día por ahora.</b> Revisamos cada minuto. Si sale uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>';
+    :'<div class="box"><b>Ningún cupón del día por ahora.</b> Revisamos cada minuto. Si sale uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029VbENBpJ1SWssLDQmBE3f">WhatsApp</a>.</div>';
 
   if(flashActive.length||dailyActive.length){
     flashEl.innerHTML=(flash.length?flash.map(r=>card(r,false)).join(''):'')+
-      `<div class="box flash-box">⚡ <b>Te recomendamos usar los cupones lo antes posible porque se agotan en cualquier momento.</b> Si sale un cupón relámpago o se reactiva uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>`;
+      `<div class="box flash-box">⚡ <b>Te recomendamos usar los cupones lo antes posible porque se agotan en cualquier momento.</b> Si sale un cupón relámpago o se reactiva uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029VbENBpJ1SWssLDQmBE3f">WhatsApp</a>.</div>`;
   }else{
-    flashEl.innerHTML=(flash.length?flash.map(r=>card(r,false)).join(''):'')+'<div class="box">⚡ <b>'+(flash.length?'Estos cupones del día ya se agotaron, hay más para compras especiales más abajo 👇🏻':'Ningún cupón relámpago por ahora.')+'</b> Revisamos cada minuto. Si sale uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>';
+    flashEl.innerHTML=(flash.length?flash.map(r=>card(r,false)).join(''):'')+'<div class="box">⚡ <b>'+(flash.length?'Estos cupones del día ya se agotaron, hay más para compras especiales más abajo 👇🏻':'Ningún cupón relámpago por ahora.')+'</b> Revisamos cada minuto. Si sale uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029VbENBpJ1SWssLDQmBE3f">WhatsApp</a>.</div>';
   }
 
   catsEl.innerHTML=cats.length
