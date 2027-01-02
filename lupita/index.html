@@ -35,8 +35,10 @@ header{padding:28px 0 8px}
 .brand-tag{color:#073b4c;font-weight:950;letter-spacing:.1em;font-size:16px;margin-top:12px}
 .live{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;border:1px solid #0ea8bd55;background:#073b4c;border-radius:999px;padding:10px 16px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
 .dot{width:10px;height:10px;border-radius:50%;background:#2ee59d;box-shadow:0 0 0 4px #2ee59d22}
-h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.045em;margin:54px 0 22px;max-width:900px}
-.sub{color:#c7d4f5;font-size:clamp(18px,2.4vw,24px);line-height:1.45;max-width:860px;margin:0}
+h1{font-size:clamp(40px,6.5vw,72px);line-height:.98;letter-spacing:-.03em;margin:44px auto 22px;max-width:1000px;text-align:center;text-transform:uppercase}
+.sticker{position:relative;z-index:1;display:block;width:min(760px,100%);height:auto;margin:0 auto;border-radius:24px;filter:drop-shadow(0 12px 20px #073b4c33)}
+.hero-sticker{justify-content:center}
+.sub{text-align:center;margin-left:auto;margin-right:auto;color:#c7d4f5;font-size:clamp(18px,2.4vw,24px);line-height:1.45;max-width:860px;margin:0}
 .sub b{color:#fff}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 10px}
 .pill-btn{display:inline-flex;align-items:center;gap:9px;border:1px solid #2b4a8f;background:#0a5c6e;color:#fff;border-radius:999px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;min-height:50px}
@@ -124,17 +126,10 @@ nav a.nav-wa{color:#25d366!important}nav a.nav-fb{color:#4da3ff!important}nav a.
 <body>
 <div class="wrap">
 <header>
-  <div class="topbar hero">
-    <div class="brand">
-      <div>
-        <div class="brand-name" aria-label="Cupones Lupita"><span class="ticket">✂ - - - <b>%</b></span><span class="word pink">CUPONES</span><span class="word turq">LUPITA</span><span class="underline"></span></div>
-        <div class="brand-tag">¿POR QUÉ PAGAR DE MÁS?</div>
-      </div>
-      <img class="logo" src="lupita-personaje.png" alt="Lupita con cupones">
-    </div>
-    <div class="live"><span class="dot"></span>EN VIVO</div>
+  <div class="topbar hero hero-sticker">
+    <img class="sticker" src="lupita-sticker.jpg" alt="Cupones Lupita">
   </div>
-  <h1>Cupones de Mercado Libre de hoy</h1>
+  <h1>CUPONES PARA MERCADO LIBRE</h1>
   <p class="sub">Códigos verificados por <b>Cupones Lupita</b>, con su compra mínima, descuento máximo y vencimiento. <span id="updated">Actualizado hoy.</span></p>
   <div class="actions">
     <span class="pill-btn"><span class="dot"></span><span id="updatedAgo">Actualizado ahora</span></span>
